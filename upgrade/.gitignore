@@ -1,0 +1,15 @@
+input/
+runs/
+__pycache__/
+.venv/
+
+input/
+runs/
+__pycache__/
+.venv/
+app_old.py
+app_backup.py
+app_previous.py
+app_simple.py
+*.log
+powerbi_measures.txt
