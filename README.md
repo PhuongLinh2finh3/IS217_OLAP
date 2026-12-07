@@ -449,3 +449,18 @@ python -m shared.compare
 ---
 
 **IS217.R11 – Kho dữ liệu và OLAP | Trường Đại học Công nghệ Thông tin, ĐHQG-HCM | 2026**
+
+## Phiên bản Data Mining mở rộng
+
+Phiên bản mở rộng bổ sung:
+
+- Linear Regression Distance và Linear Regression Full.
+- Chuẩn hóa Weekday và cải tiến Native Category.
+- Thực nghiệm 3 thuật toán với 5 cấu hình.
+- Ứng dụng Streamlit dự đoán cước taxi.
+- Dashboard Looker Studio phân tích đa chiều sai số.
+
+Chi tiết mã nguồn, kết quả và hướng dẫn thực thi:
+[Data Mining Upgrade](upgrade/README.md).
+
+Phiên bản thực nghiệm ban đầu được giữ nguyên trong project/.

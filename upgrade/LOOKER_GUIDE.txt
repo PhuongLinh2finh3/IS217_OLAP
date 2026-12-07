@@ -1,0 +1,17 @@
+NYC TAXI INTELLIGENCE - LOOKER STUDIO
+Run: august_v2
+
+1. python upgrade/export_looker.py --run-id august_v2
+2. Upload upgrade/runs/august_v2/looker/looker_errors.csv to a new Google Sheet (File > Import > Upload), then connect the sheet to Looker Studio.
+3. Dimensions: Model, PickupBorough, Hour (number, aggregation None), Weekday, DistanceBand, RateCode. Counts and sums: Number with default SUM.
+4. Add calculated fields at DATA SOURCE level (not a mean of group means):
+MAE = SUM(SumAbsError) / SUM(N)
+RMSE = SQRT(SUM(SumSqError) / SUM(N))
+Bias = SUM(SumResidual) / SUM(N)
+Within 2 USD = SUM(Within2Count) / SUM(N)
+Within 5 USD = SUM(Within5Count) / SUM(N)
+Actual mean = SUM(SumActualFare) / SUM(N)
+Predicted mean = SUM(SumPredictedFare) / SUM(N)
+5. Select exactly one Model for scorecards (SUM(N) counts predictions, not distinct trips when several models are selected). Set default LightGBM Native. No additional filter: MAE 1.9807; RMSE 4.2336; N 461481 for august_v2.
+6. Charts: MAE by DistanceBand (ascending), MAE by PickupBorough, pivot table Weekday x Hour with MAE heatmap, MAE by RateCode. Include SUM(N) for subgroup support. Model comparison on a separate report page without Model filter, dimension Model, metrics MAE and RMSE. Use sum-based metrics for all charts.
+7. Aggregate excludes TripKey and individual predictions intentionally. For individual example, use Streamlit's Test tab. This is historical holdout evaluation, not future forecasting.
